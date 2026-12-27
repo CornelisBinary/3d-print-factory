@@ -1,62 +1,134 @@
-# CAT · Werkruimte voor CAD/CadQuery
+# 3D print factory
 
-Deze werkmap staat op Windows in `C:\coding\factory`. Met **CAT** bedoelen we de werkmap; CadQuery is de gebruikelijke modelleermethode, geen vereiste als de opdracht iets anders nodig heeft.
+Tools, design rules and examples for designing 3D-printable parts in Python with [CadQuery](https://cadquery.readthedocs.io). A project goes from written requirements to a model, an independent check and a ready-to-slice file for ElegooSlicer. The rules are written so that AI coding agents can follow them too; see [AGENTS.md](AGENTS.md).
 
-- [AGENTS.md](AGENTS.md) bevat de gedeelde regels voor Droid en Workstreams.
-- [templates/PROJECT.md](templates/PROJECT.md) is het startblad voor een nieuwe opdracht.
-- [kamper-steur](kamper-steur/PROJECT.md) is het voorbeeld met scharnieren en meerdere delen; [dodge-viper](dodge-viper/PROJECT.md) en [unicorn-gundam](unicorn-gundam/PROJECT.md) zijn de voorbeelden uit één stuk, de laatste met boomsteunen.
-- [figurensets](figurensets/PROJECT.md) heeft boomsteun en meerdere figuren per plaat; [pettenklip](pettenklip/PROJECT.md) is een belast, verend deel.
-- [examples](examples) bevat kant-en-klare printbestanden van de pettenklip, de figurensets en de kamper-steur. Nieuwe builds komen in `build/` en gaan niet mee naar Git.
+> [!IMPORTANT]
+> Nothing here has been printed yet. The examples are sliced, not tested on a printer, so clearances and margins are assumptions. Print a small test piece first.
 
-| Zoek je | Kijk in |
+## Examples
+
+| Figure set Case 42 | Kamper sturgeon |
 | --- | --- |
-| Maten en marges voor elk ontwerp | [ONTWERPREGELS.md](guides/ONTWERPREGELS.md) |
-| Printprofielen en STL-nauwkeurigheid | [instellingen.py](gedeeld/instellingen.py) |
-| Wat je controleert en hoe precies dat is | [CONTROLEREN.md](guides/CONTROLEREN.md) |
-| ElegooSlicer bedienen | [ELEGOOSLICER-CC2.md](guides/ELEGOOSLICER-CC2.md) |
-| Rekenen, agents en tokens | [SNEL-EN-ZUINIG.md](guides/SNEL-EN-ZUINIG.md) |
+| ![Six small figures, front and back](examples/figure-sets/case42/overview.png) | ![Movable sturgeon with a bell and lid](examples/kamper-sturgeon/preview.png) |
 
-## Windows inrichten
+- **Figure sets:** [Case 42](examples/figure-sets/case42) and [Veerweg](examples/figure-sets/veerweg), per figure or as a full plate. Times and weights are in the `README.txt` of each set.
+- **Kamper sturgeon:** [a movable fish](examples/kamper-sturgeon) with printed hinges and a bell. [Print file](examples/kamper-sturgeon/Kamper-Steur-CC2.3mf) and [instructions](examples/kamper-sturgeon/README.txt).
 
-Je hebt eenmalig `uv` en de vastgelegde Python-pakketten nodig. Open PowerShell in de hoofdmap:
+The `.3mf` files contain print settings; the `.stl` files contain only the shape.
+
+## What is where
+
+| Folder | Contents |
+| --- | --- |
+| [`examples/`](examples) | Finished print files with images |
+| [`guides/`](guides) | [Design rules](guides/DESIGN-RULES.md), [checking](guides/CHECKING.md), [ElegooSlicer](guides/ELEGOOSLICER-CC2.md) and [working efficiently](guides/WORKING-EFFICIENTLY.md) |
+| [`projects/`](projects) | Your own designs; Git ignores them |
+| [`shared/`](shared) | Tools for export, checking, slicing and images, plus all print settings |
+| [`templates/`](templates) | Empty project sheet and slicer template |
+
+## Set up
+
+These steps are for Windows and PowerShell. You need Git. For slicing you also need ElegooSlicer; version 1.5.3.5 was used here.
 
 ```powershell
 winget install --id astral-sh.uv -e --scope user
-# Open hierna een nieuw PowerShell-venster, zodat uv gevonden wordt.
-uv venv --python 3.12 .venv
-uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 ```
 
-- Start scripts altijd met `.venv\Scripts\python.exe`. Het losse commando `python` kan op deze computer naar Python 2.7 verwijzen en werkt niet met CadQuery.
-- `requirements.txt` legt alle versies vast, waaronder CadQuery 2.8.0. Activeren van de omgeving is niet nodig.
-- Controleer de installatie met `.venv\Scripts\python.exe -B gedeeld\voorcheck.py --zelftest`.
-- Voor printprojecten is ElegooSlicer nodig, hier versie 1.5.3.5 in `C:\Program Files\ElegooSlicer`.
-- Bouw en controleer een project vanuit `dodge-viper`, `kamper-steur` of `unicorn-gundam` met `..\.venv\Scripts\python.exe build.py --slice`.
+Open a new PowerShell window so that `uv` is found, then:
 
-## Nieuwe opdracht starten
+```powershell
+git clone https://github.com/CornelisBinary/3dprint-factory.git
+cd 3dprint-factory
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+.venv\Scripts\python.exe -B shared\precheck.py --selftest
+```
 
-1. Maak in de hoofdmap één map voor de opdracht. Kopieer het projectblad daarheen als `PROJECT.md` en vul eerst de eisen, aannames en meetbare criteria in.
-2. Maak alleen wat de opdracht nodig heeft: meestal een model, een controlebestand en een korte README met de buildopdracht. Voeg een apart buildscript toe als er meerdere uitvoerstappen zijn. Laat `build/` weg zolang er geen gegenereerde bestanden zijn. Slicerprojecten (3MF) staan alleen in de map van hun build.
-3. Bouw zware projecten via `gedeeld/reken.py`; zie [SNEL-EN-ZUINIG.md](guides/SNEL-EN-ZUINIG.md).
+The last line should end with `self-test passed`.
 
-## Alleen op de remote computer
+**Linux and macOS** are not tested. The Python path there is `.venv/bin/python`. `shared/run_limited.py` only works on Windows, the slicer path in `shared/export.py` is a Windows path, and `requirements.txt` was recorded on Windows.
 
-Dit geldt niet voor Windows. De werkmap heet daar `/home/factory-user/cat`. De lagerloze draaitafel staat daar in `../turntable`; dat is een voorbeeld van een gevalideerde build, geen bron voor maten of toleranties.
+## First result
 
-Bouw via SSH op die computer, met vastgelegde versies. Download alleen de relevante uitvoer via WinSCP/SCP. Start een Workstream daar in `/home/factory-user/cat` en verwijs naar de opdrachtmap. Als je direct in een submap start, noem `/home/factory-user/cat/AGENTS.md` ook expliciet in de opdracht. Bijvoorbeeld:
+Check an example, including its print settings:
 
-> Volg `/home/factory-user/cat/AGENTS.md` en het `PROJECT.md` van deze opdracht. Gebruik de bestaande computer. Bouw en controleer alleen wat is afgesproken. Rapporteer de gemeten resultaten, de uitvoermap en wat nog fysiek moet worden getest.
+```powershell
+.venv\Scripts\python.exe -B shared\precheck.py examples\figure-sets\case42\case42-h.stl --z 61.9:62.1 --project examples\figure-sets\case42\case42-h.3mf --profile FIGURE_TREE_SUPPORT
+```
 
-De map kan ook gewoon via SSH worden gebruikt; Git, cloudsetup en een nieuw Workstream zijn niet nodig om uit te voeren.
+It reports `approved` with the measured size. The notes list thin places, here mostly hair grooves, and what you did not ask it to check. Then open `examples\figure-sets\case42\case42-h.3mf` in ElegooSlicer and choose **Slice plate**.
 
-## Wat DDD-lite hier betekent
+## Your own project
 
-DDD-lite houdt de woorden en ontwerpregels uit de opdracht dicht bij de broncode. Het is geen verplichte mappenstructuur.
+1. Make a folder and fill in the project sheet: requirements and assumptions first.
 
-| Situatie | Aanpak |
-| --- | --- |
-| Eén onderdeel of een eenvoudige set | Houd de parameters en geometrie in één modelmodule. Houd de acceptatiecontrole daarbuiten. |
-| Meerdere onderdelen, berekende passing of varianten | Benoem ontwerpbegrippen en isoleer de rekenregels die meerdere onderdelen delen. Zet CAD-opbouw in een eigen module zodra dat de regels eenvoudiger testbaar maakt. |
-| Terugkerende productie of meerdere uitvoerformaten | Een buildopdracht stuurt modelleren, exporteren en opnieuw inlezen aan. De STL/STEP/3MF-exporters verzorgen bestanden en kennen geen ontwerpbeslissingen. Voorbeeld: [`dodge-viper`](dodge-viper/PROJECT.md). |
+   ```powershell
+   mkdir projects\my-part
+   copy templates\PROJECT.md projects\my-part\PROJECT.md
+   ```
 
-Voorbeeld: bij een pen en gat is **diametrale speling** het verschil tussen hun diameters; **radiale speling** is daarvan de helft. Leg vast welke speling de gebruiker bedoelt, bereken en toets die onafhankelijk, en verander de nominale maten niet stilzwijgend om een controle groen te krijgen.
+2. Save this as `projects\my-part\build.py` and replace the block with your own model:
+
+   ```python
+   import sys
+   from pathlib import Path
+
+   PROJECT = Path(__file__).resolve().parent
+   REPOSITORY = PROJECT.parents[1]
+   sys.path.insert(0, str(REPOSITORY / "shared"))
+
+   import cadquery as cq
+   from export import export_cad, export_project, slice_project
+   from run import new_run, parse_arguments
+   from settings import FLAT_STRONG
+   from slicer_project import apply_settings
+
+   args = parse_arguments("Build my part")
+   part = cq.Workplane().box(40, 20, 5, centered=(True, True, False)).edges("|Z").fillet(3)
+
+   with new_run(PROJECT, args.name) as folder:
+       export_cad(part.val(), folder / "part.stl", folder / "part.step")
+       export_project(folder / "part.stl", REPOSITORY / "templates" / "CC2-PLA-template.3mf", folder / "part.3mf")
+       apply_settings(folder / "part.3mf", FLAT_STRONG)
+       if args.slice:
+           print(slice_project(folder / "part.3mf"))
+   ```
+
+3. Build it and check the newest result. Add `--slice` to the first line for a time and weight estimate from ElegooSlicer.
+
+   ```powershell
+   .venv\Scripts\python.exe -B shared\run_limited.py projects\my-part\build.py
+   $run = (Get-ChildItem projects\my-part\build -Directory | Sort-Object Name | Select-Object -Last 1).FullName
+   .venv\Scripts\python.exe -B shared\precheck.py "$run\part.stl" --x 39.9:40.1 --y 19.9:20.1 --z 4.9:5.1 --step "$run\part.step" --project "$run\part.3mf" --profile FLAT_STRONG
+   ```
+
+For critical fits, add a `check.py` that measures the exported files against the requirements in `PROJECT.md`. [CHECKING.md](guides/CHECKING.md) explains how.
+
+## How a project is structured (DDD-lite)
+
+DDD-lite keeps the words and rules of the assignment close to the code. Every kind of decision has one place:
+
+| Layer | Place | Knows nothing about |
+| --- | --- | --- |
+| Requirements | `PROJECT.md` | code |
+| Design rules | [`guides/DESIGN-RULES.md`](guides/DESIGN-RULES.md) | one specific project |
+| Print settings | [`shared/settings.py`](shared/settings.py) | CadQuery, files, slicer |
+| Geometry | the project's model file | exports, slicer |
+| Build and export | the project's `build.py`, with `shared/` | design decisions |
+| Independent check | the project's `check.py`, with `shared/precheck.py` | the model's parameters |
+
+Dependencies point inwards: the build uses the geometry, and the geometry uses the rules, never the other way round. The check stands apart and measures the exported files against the requirements. Start with one model file and split only when that makes things clearer; for a simple part, the model can stay in `build.py`.
+
+Name design concepts precisely. For a pin and hole, **diametral clearance** is the difference between their diameters; **radial clearance** is half of that. Record which one is meant, test it independently, and never quietly change a nominal size to make a check pass.
+
+## Printers
+
+Ready to use for one setup: **Elegoo Centauri Carbon 2, 0.4 mm nozzle, PLA, ElegooSlicer 1.5.3.5**.
+
+The STL files are neutral. The 3MF settings, bed size, excluded bed corner and limits belong to this printer. For another printer, change the following; this has not been tested:
+
+- **`templates/CC2-PLA-template.3mf`:** replace it with a project saved in your slicer with one object on the plate. The excluded bed corner is read from this file.
+- **`shared/settings.py`:** `NOZZLE`, `TEMPLATE_LINE_WIDTH`, `BED` (a square bed), `PLATE_ROW`, the limits in `MAX_SETTINGS` and the profiles.
+- **`shared/export.py`:** `SLICER`, the path of the slicer. A different slicer may also need other command line options and write different G-code comments, which `slice_project` and `shared/slice_check.py` read.
+
+The [design rules](guides/DESIGN-RULES.md) also assume PLA and a 0.4 mm nozzle.

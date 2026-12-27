@@ -1,34 +1,34 @@
-# Projectblad: [naam van de opdracht]
+# Project sheet: [name of the assignment]
 
-## Doel en gebruik
+## Purpose and use
 
-- Onderdeel of assemblage:
-- Functie, gebruiksomstandigheden en eventuele belasting:
-- Gebruik stap voor stap, ook met alle buren op hun plek:
-- Maakmethode, materiaal en machine indien bekend:
-- Niet in scope:
+- Part or assembly:
+- Function, conditions of use and any load:
+- Use step by step, also with all neighbours in place:
+- Manufacturing method, material and machine if known:
+- Out of scope:
 
-## Eisen en aannames
+## Requirements and assumptions
 
-Noteer kritische maten en passingen altijd met hun waarde; de controle meet daartegen. Voor algemene marges volstaat een verwijzing naar de [ontwerpregels](../guides/ONTWERPREGELS.md).
+Always note critical sizes and fits with their value; the check measures against it. For general margins a reference to `guides/DESIGN-RULES.md` is enough.
 
-| Onderwerp | Afspraak of waarde | Eis / aanname / open vraag |
+| Subject | Agreement or value | Requirement / assumption / open question |
 | --- | --- | --- |
-| Eenheden, referentie en oriëntatie | | |
-| Kritische maten en toleranties; hoogte met en zonder voetje | | |
-| Passingen, spelingen en beweging | | |
-| Printstand, profiel uit `gedeeld/instellingen.py`, andere beperkingen | | |
+| Units, reference and orientation | | |
+| Critical sizes and tolerances; height with and without base | | |
+| Fits, clearances and movement | | |
+| Print position, profile from `shared/settings.py`, other restrictions | | |
 
-## Acceptatie en oplevering
+## Acceptance and delivery
 
-| Criterium | Hoe meten of controleren? | Verwachte uitkomst |
+| Criterion | How to measure or check? | Expected outcome |
 | --- | --- | --- |
-| CAD-geometrie en kritische maten | | |
-| Passing, beweging of een negatieve controle indien relevant | | |
-| Gevraagde bestanden en terugleescontrole | | |
-| Slicer- of fysieke praktijktest indien relevant | | |
+| CAD geometry and critical sizes | | |
+| Fit, movement or a negative check if relevant | | |
+| Requested files and read-back check | | |
+| Slicer or physical test if relevant | | |
 
-- Gevraagde formaten en uitvoermap:
-- Herhaalbare buildopdracht en benodigde toolversies:
-- Optimalisatiedoel, uitgangsmeting en grenzen die gelijk moeten blijven (indien gevraagd):
-- Resterende vragen, besluit en datum:
+- Requested formats and output folder:
+- Repeatable build command and required tool versions:
+- Optimisation goal, starting measurement and limits that must stay the same (if requested):
+- Remaining questions, decision and date:

@@ -1,31 +1,41 @@
-# CAT: CAD/CadQuery-werkruimte
+# Rules for working in this repository
 
-Deze richtlijnen gelden voor alle opdrachten onder `cat/`. Werk in de map van de betreffende opdracht. Een specifiekere `AGENTS.md` mag projectdetails toevoegen, maar mag zonder toestemming de goedgekeurde eisen of controles niet afzwakken.
+These rules apply to every assignment in this repository. Work in the folder of the project concerned. A more specific `AGENTS.md` may add project details, but may not weaken the approved requirements or checks without permission.
 
-## Van opdracht naar ontwerp
+If `projects/LOCAL.md` exists, read it first: it holds notes for this computer only.
 
-- Leg eerst doel, gebruik, maakmethode, eenheden, kritische maten, spelingen en acceptatiecriteria vast. Scheid eisen van aannames. Vraag vooraf naar ontbrekende informatie die de passing, veiligheid of maakbaarheid verandert. Vraag vóór een wijziging van goedgekeurde maten of toleranties.
-- Gebruik de termen uit de opdracht voor de onderdelen en passing. Houd ontwerpmaten op één plek in de bron; onafhankelijke acceptatietests gebruiken de overeengekomen eisen als meetlat, niet dezelfde parameters als verwachte uitkomst.
-- Houd bij belangrijke geometrie- of passingwijzigingen ontwerp en acceptatiecontrole gescheiden. Als er twee agents zijn, bouwt de eerste het model en krijgt de tweede alleen de eisen en functie-interface. De CAD-agent wijzigt de onafhankelijke controles niet. Leg twijfel over een controle voor en stop na drie mislukte volledige validatiepogingen, tenzij de gebruiker vooraf een andere grens afspreekt.
+## Where things go
 
-## DDD-lite: splitsen wanneer het helpt
+- A new project goes in `projects/<name>/`. Start by copying the [project sheet](templates/PROJECT.md) there as `PROJECT.md`. Its builds go in `projects/<name>/build/`.
+- Git ignores everything in `projects/` except its README. GitHub only gets the shared tools, guides, templates and `examples/`.
+- Copy print files, a preview and a short `README.txt` to `examples/<name>/` once the build has passed its checks and the user wants to publish it. Keep local paths and personal data out of anything Git tracks.
+- Commit or push only when the user asks for it.
+- Write all files in English, including new projects. Chat with the user in the user's own language.
 
-- Begin klein: één modelmodule is genoeg zolang de ontwerpregels en het resultaat in één oogopslag te volgen zijn.
-- Zodra berekeningen of varianten hergebruikt worden, geef ontwerpbegrippen zoals passing, speling, wanddikte en referentievlak een expliciete naam. Gebruik kleine onveranderlijke dataclasses alleen als er meerdere bij elkaar horende waarden of invarianten zijn.
-- Splits pas verder bij meerdere onderdelen met eigen regels, herhaalde bouwstappen of meerdere exportformaten: `domain` voor eisen en rekenregels zonder bestandstoegang, `geometry` voor de CAD-vormen, `build` voor de volgorde en `export` voor bestandsformaten. Afhankelijkheden wijzen naar binnen: de regels kennen geen CadQuery, exporter, slicer, CLI of printer. Laat eenvoudige projecten niet alle lagen aanmaken. `dodge-viper` is het voorbeeld: `viper.py` (geometry), `build.py` en een losse `check.py`, zonder `domain`.
-- Deel code tussen projecten pas wanneer minstens twee bestaande projecten aantoonbaar dezelfde regel of handeling nodig hebben. `gedeeld/` bevat geen ontwerpmaten van een project. Zoek na een wijziging daar op welke projecten de module importeren en controleer die allemaal; `export.py` en `run.py` worden door alle vijf gebruikt. Geen DI-container, eventbus, repositorylaag of algemeen CAD-framework als daar geen concrete reden voor is.
+## From assignment to design
 
-## Meten, optimaliseren en opleveren
+- First record the purpose, use, manufacturing method, units, critical sizes, clearances and acceptance criteria. Separate requirements from assumptions. Ask beforehand about missing information that changes the fit, safety or manufacturability. Ask before changing approved sizes or tolerances.
+- Use the terms from the assignment for parts and fits. Keep design sizes in one place in the source; independent acceptance tests measure against the agreed requirements, not against the same parameters as expected outcome.
+- For important changes to geometry or fit, keep the design and the acceptance check separate. With two agents, the first builds the model and the second only gets the requirements and the function interface. The CAD agent does not change the independent checks. Raise doubts about a check, and stop after three failed full validation attempts, unless the user agrees on another limit beforehand.
 
-- Meet de afgesproken eigenschappen: bijvoorbeeld geldige solids, afmetingen, spelingen, contact en interferentie in de relevante standen. Controleer de opleverbestanden door ze opnieuw in te lezen. Voeg bij kritieke passing waar mogelijk een negatieve controle toe, bijvoorbeeld een gevuld gat dat de test moet afkeuren.
-- Optimaliseer tegen een gemeten uitgangssituatie op dezelfde invoer en binnen dezelfde nauwkeurigheid. Controleer opnieuw wat de wijziging raakt. Rapporteer geen versnelling of verbetering zonder bewijs. Houd CAD-metingen, slicergedrag en fysieke print- of belastingtests uit elkaar.
-- Leg voor herhaalbare opdrachten de exacte buildopdracht, toolversies en uitvoermap vast. Houd bron en gegenereerde bestanden gescheiden. Bundel alleen gecontroleerde uitvoer in een nieuwe `build/run-…/`; mislukte builds vervangen geen geslaagde uitvoer. Een naam achter de datum en tijd mag, bijvoorbeeld `build/run-…-proefprint/`.
-- Bewaar slicerprojecten (3MF) alleen in de map van de build waar ze bij horen. Een ongewijzigde 3MF in `referentie/` mag als bron voor slicerinstellingen dienen. Bestanden die de gebruiker in de slicer heeft opgeslagen zijn gebruikerswerk: overschrijf of verwijder ze niet.
-- Gebruik bij numerieke 3D-printontwerpen millimeters als uitgangspunt, tenzij de opdracht anders bepaalt. Scheid montagestand en printstand als dat nodig is. Gebruik voor gevraagde neutrale 3MF-uitvoer Core 3MF zonder printerprofiel en controleer schaal, mesh en oriëntatie. Pas een passing aan op basis van een proefstuk en nieuwe metingen, niet op basis van het uiterlijk.
-- Volg voor het tekenen de [ontwerpregels](guides/ONTWERPREGELS.md) en controleer volgens [CONTROLEREN.md](guides/CONTROLEREN.md). Printprofielen en STL-nauwkeurigheid staan alleen in `gedeeld/instellingen.py`.
-- Volg [Snel en zuinig werken](guides/SNEL-EN-ZUINIG.md) bij builds, renders, slices en het verdelen van werk over agents.
-- Lees voor printopdrachten op de Centauri Carbon 2 [de ElegooSlicer-richtlijn](guides/ELEGOOSLICER-CC2.md). Lever zo nodig een afzonderlijk slicerproject met de gemeten instellingen, naast de neutrale CAD-exports.
-- Gebruik op Windows `.venv\Scripts\python.exe` uit de hoofdmap, niet het losse commando `python`. De inrichting staat in [README.md](README.md).
-- Werk standaard lokaal op de bestaande computer (Windows of remote). SCP/WinSCP is voor bestandsoverdracht. Start geen printer, upload, Git-publicatie, nieuwe cloudomgeving of wijziging aan remote toegang zonder uitdrukkelijke toestemming.
+## DDD-lite: split when it helps
 
-Gebruik [README.md](README.md) voor onboarding en [het projectblad](templates/PROJECT.md) om de eisen van een nieuwe opdracht vast te leggen.
+The layers are explained in [README.md](README.md#how-a-project-is-structured-ddd-lite).
+
+- Start small: one model module is enough as long as the design rules and the result can be followed at a glance.
+- Once calculations or variants are reused, give design concepts such as fit, clearance, wall thickness and reference plane an explicit name. Use small immutable dataclasses only when several values or invariants belong together.
+- Split further only with several parts that have their own rules, repeated build steps or several export formats: `domain` for requirements and calculation rules without file access, `geometry` for the CAD shapes, `build` for the order and `export` for file formats. Dependencies point inwards: the rules know no CadQuery, exporter, slicer, CLI or printer. Do not make simple projects create every layer; a model file, `build.py` and a separate `check.py`, without `domain`, is often enough.
+- Share code between projects only when at least two existing projects demonstrably need the same rule or action. `shared/` contains no design sizes of a project. After a change there, find which projects import the module and check them all. No DI container, event bus, repository layer or general CAD framework without a concrete reason.
+
+## Measuring, optimising and delivering
+
+- Measure the agreed properties: for example valid solids, dimensions, clearances, contact and interference in the relevant positions. Check the delivered files by reading them in again. For a critical fit, add a negative check where possible, for example a filled hole that the test must reject.
+- Optimise against a measured starting point, on the same input and within the same accuracy. Check again what the change affects. Do not report a speed-up or improvement without evidence. Keep CAD measurements, slicer behaviour and physical print or load tests apart.
+- For repeatable assignments, record the exact build command, tool versions and output folder. Keep source and generated files separate. Bundle only checked output in a new `build/run-…/`; failed builds do not replace successful output. A name after the date and time is allowed, for example `build/run-…-test-print/`.
+- Keep slicer projects (3MF) only in the folder of the build they belong to. An unchanged 3MF, in `templates/` or in the project's own reference folder, may serve as the source of slicer settings. Files the user saved in the slicer are the user's work: do not overwrite or delete them.
+- Use millimetres for numerical 3D-print designs, unless the assignment says otherwise. Separate the assembled position from the print position where needed. For requested neutral 3MF output, use Core 3MF without a printer profile and check scale, mesh and orientation. Adjust a fit based on a test piece and new measurements, not on its appearance.
+- Follow the [design rules](guides/DESIGN-RULES.md) when drawing and check according to [CHECKING.md](guides/CHECKING.md). Print profiles and STL accuracy are only in `shared/settings.py`.
+- Follow [Working efficiently](guides/WORKING-EFFICIENTLY.md) for builds, renders, slices and dividing work between agents.
+- For print assignments on the Centauri Carbon 2, read [the ElegooSlicer guide](guides/ELEGOOSLICER-CC2.md). If needed, deliver a separate slicer project with the measured settings, next to the neutral CAD exports.
+- On Windows use `.venv\Scripts\python.exe` from the repository root, not the bare command `python`. Setup is in [README.md](README.md#set-up).
+- Work locally on the existing computer by default. Do not start a printer, upload, Git publication, new cloud environment or change to remote access without explicit permission.

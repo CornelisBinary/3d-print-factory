@@ -1,5 +1,8 @@
-# Opnieuw te maken: omgeving, builds en logs. Opgeleverde voorbeelden staan in examples/.
+# Can be made again: environment, builds and logs. Finished examples are in examples/.
 .venv/
 __pycache__/
 build/
 *.log
+# Projects stay on your own computer.
+projects/*
+!projects/README.md

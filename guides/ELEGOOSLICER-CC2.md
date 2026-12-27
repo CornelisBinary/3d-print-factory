@@ -1,41 +1,41 @@
 # ElegooSlicer · Centauri Carbon 2
 
-Deze guide gaat over het bedienen van de slicer. De waarden per profiel staan in `gedeeld/instellingen.py`.
+This guide is about operating the slicer. The values per profile are in `shared/settings.py`.
 
-## Grenzen voor deze gebruiker
+## Agreed limits
 
-- De maxima voor infill, wanden, huidlagen per zijde en lijnbreedte staan in `MAX_SETTINGS` in `gedeeld/instellingen.py`. Ga er nooit overheen; zet de infill dus ook nooit op 100%. Kies lager als het ontwerp dat toelaat.
-- Een gesloten CAD-vorm kan dus een deels gevulde binnenkant hebben. Maak eerst de geometrie sterker op belaste plekken, zonder de goedgekeurde passing te wijzigen.
+- The maxima for infill, walls, skin layers per side and line width are in `MAX_SETTINGS` in `shared/settings.py`. Never exceed them; so never set the infill to 100% either. Choose lower if the design allows it.
+- A closed CAD shape can therefore have a partly filled inside. First make the geometry stronger at loaded places, without changing the approved fit.
 
-## Printer en materiaal
+## Printer and material
 
-- Gebruik ElegooSlicer met het ingebouwde machineprofiel **Centauri Carbon 2** en de nozzle die er echt op zit. Neem geen instellingen van een andere Centauri over.
-- Neem bedzijde en materiaalslot over uit het gebruikte printerproject.
-- Kies het PLA-profiel dat bij de spoel past. Zijn spoel en kalibratie onbekend, begin dan met Generic PLA. Houd de maximale volumetrische flow aan tot een gekalibreerd profiel iets anders aantoont. De maximumsnelheid van de printer is geen flowwaarde.
+- Use ElegooSlicer with the built-in machine profile **Centauri Carbon 2** and the nozzle that is really on it. Do not take over settings from another Centauri.
+- Take the bed side and material slot from the printer project used.
+- Choose the PLA profile that matches the spool. If spool and calibration are unknown, start with Generic PLA. Keep the maximum volumetric flow until a calibrated profile shows otherwise. The maximum speed of the printer is not a flow value.
 
-## Profiel kiezen
+## Choosing a profile
 
-| Onderdeel | Profiel |
+| Part | Profile |
 | --- | --- |
-| Figuur met overhang | `FIGURE_TREE_SUPPORT` |
-| Plat, belast deel zonder steun | `FLAT_STRONG` |
-| Iets anders | het sjabloon uit `referentie/`; leg afwijkingen vast als nieuw profiel |
+| Figure with overhang | `FIGURE_TREE_SUPPORT` |
+| Flat, loaded part without support | `FLAT_STRONG` |
+| Something else | the template from `templates/`; record deviations as a new profile |
 
-Neem een profiel niet blind over: vorm, gebruik en acceptatiecriteria bepalen de keuze. Beide profielen zijn gesliced, nog niet geprint.
+Do not take over a profile blindly: shape, use and acceptance criteria decide the choice. Both profiles are sliced, not printed yet.
 
-## Klaarzetten
+## Preparing
 
-1. Gebruik de opgeslagen project-3MF als bron en laat die intact. `gedeeld/slicerproject.py` zet een profiel in de kopie. Houd een neutrale CAD-3MF apart.
-2. Gebruik goedgekeurde meshes in mm en in de printstand. Controleer per onderdeel dat het op het bed staat, binnen het printgebied past en geen ongewenste steun, tweede kleur of ander materiaal heeft.
-3. Slice met dezelfde slicerversie en noteer totale tijd en materiaal. Bij een tijdslimiet meet je de hele plaat en verander je eerst alleen het noodzakelijke proces.
-4. Bekijk in de laagweergave de eerste laag, huidlagen, bruggen, steun en belaste delen. De opdrachtregel geeft geen waarschuwingen; `figurensets/slicen.py` meet daarom in de G-code.
-5. Lever een project-3MF met meshes, plaatsing en instellingen. Noteer slicerversie, printer, nozzle, materiaal, tijd en waarschuwingen. Lever geen G-code als een project volstaat en stuur niets naar de printer.
-6. De gebruiker opent het project, kiest **Plaat slicen** en vergelijkt tijd en lagen met de notitie. Een schatting is geen gemeten printtijd; test passing en sterkte van een nieuw ontwerp met een print.
+1. Use the saved project 3MF as the source and leave it intact. `shared/slicer_project.py` puts a profile in the copy. Keep a neutral CAD 3MF separate.
+2. Use approved meshes in mm and in the print position. Check for each part that it stands on the bed, fits within the print area and has no unwanted support, second colour or other material.
+3. Slice with the same slicer version and note total time and material. With a time limit, measure the whole plate and first change only the necessary process.
+4. In the layer view, look at the first layer, skin layers, bridges, support and loaded parts. The command line gives no warnings; `shared/slice_check.py` therefore measures in the G-code.
+5. Deliver a project 3MF with meshes, placement and settings. Note slicer version, printer, nozzle, material, time and warnings. Do not deliver G-code if a project is enough, and send nothing to the printer.
+6. The user opens the project, chooses **Slice plate** and compares time and layers with the note. An estimate is not a measured print time; test the fit and strength of a new design with a print.
 
-Los slicen in PowerShell, alleen met tijdelijke G-code:
+Slicing separately in PowerShell, only with temporary G-code:
 
 ```powershell
-$uit = New-Item -ItemType Directory -Force "$env:TEMP\slice-meting"
-Start-Process 'C:\Program Files\ElegooSlicer\elegoo-slicer.exe' -Wait -ArgumentList "--slice 0 --outputdir `"$uit`" `"C:\pad\naar\project.3mf`""
-Select-String "$uit\plate_1.gcode" -Pattern 'estimated printing time|total filament used'
+$out = New-Item -ItemType Directory -Force "$env:TEMP\slice-check"
+Start-Process 'C:\Program Files\ElegooSlicer\elegoo-slicer.exe' -Wait -ArgumentList "--slice 0 --outputdir `"$out`" `"C:\path\to\project.3mf`""
+Select-String "$out\plate_1.gcode" -Pattern 'estimated printing time|total filament used'
 ```
