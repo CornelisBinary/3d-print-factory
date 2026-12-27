@@ -1,0 +1,25 @@
+Figurenset CASE 42 en VEERWEG: twaalf mini-figuurtjes. Groot hoofd (de helft van de hoogte), klein lijf, zachte matte kleuren, scherpe eenvoudige vormen, geen make-up.
+
+h: Nieuwsgierig en een beetje moe. Staat stil met zijn potlood in de aanslag. Uiterlijk: Bruine rechte pony, wijde hoodie, witte sokschoenen. Attribuut: Rood potlood. Kleuren: Haar #94705A, Hoodie #A9BCC4, Broek #6A7594, Rood #D8293A.
+
+Astra: Zelfverzekerd, glimlacht. Biedt zijn veer aan nog voor je iets vraagt. Uiterlijk: Warrig zilverhaar tot in de nek, open wit overhemd, zwarte ster als oorbel. Attribuut: Witte veer met rode punt. Kleuren: Haar #E6DCE4, Schaduw #BBADB9, Hemd #FCF8FC, Ster #40363F.
+
+Fable: Kijkt recht naar je en zegt niets. Alleen kop en twee poten boven de rand. Uiterlijk: Grote gele ogen, rechte mond, oren net iets te groot. Attribuut: De doos met 42 en een vaag etiket. Kleuren: Vacht #2A2740, Ogen #F8D98A, Karton #DDB98C, Rood #D8293A.
+
+De witte raaf: Astra in zijn kostuum. Borst vooruit, half dicht oog, zeer tevreden. Uiterlijk: Rond lijf, lange staart, zwarte ster naast het oog. Attribuut: Losse veer op het voetje. Kleuren: Veren #FFFFFF, Schaduw #C9C4E2, Snavel #A79FC0, Ster #2A2635.
+
+Fable als mens: Zoals Astra hem tekende. Kijkt alsof hij hier niet om gevraagd heeft. Uiterlijk: Zwart haar tot over de rug, één oog bedekt, jasje met opstaande kraag. Attribuut: Gouden bamboe op de jas. Kleuren: Haar #585261, Jas #37343F, Goud #C9AE78, Huid #F1DDDB.
+
+De doos van november: Het kleinste figuurtje. Twee groene ogen in het donker. Uiterlijk: Ruwe doos zonder nummer, groene pixelogen. Attribuut: Geen. Kleuren: Karton #DDB98C, Binnenkant #5A4334, Ogen #A8F0C6.
+
+h: Dezelfde h, nu met meetdrang. Meet, luistert en vraagt het aan zijn telefoon. Uiterlijk: Zelfde pony en hoodie als in CASE 42. Attribuut: Rolmaat en telefoon met Astra. Kleuren: Haar #94705A, Hoodie #A9BCC4, Rolmaat #C43A50, Lint #F6D04E.
+
+DK: De Mazda als man. Rustig, trots en trouw. Zegt nooit iets. Uiterlijk: Achterover gekamd zwart haar, glanzende jas met matgrijze randen, twee rode achterlichtjes op de rug. Attribuut: Vier paar schoenen om te wisselen. Kleuren: Jas #24232E, Rand #6B6977, Ogen #C3D6EA, Achterlicht #C33A50.
+
+De zwarte auto: Klein en gedrongen, met een te grote neus. Uiterlijk: Glanzend zwart, grijze kunststof randen, chroom rond de grille. Attribuut: Geel kenteken VEER 42. Kleuren: Lak #24232E, Rand #4B4A56, Chroom #DDE1EA, Kenteken #F3C63F.
+
+H&R: De strenge ex. Kaarsrecht, koffer al ingepakt. Uiterlijk: Blonde kuif, blauw pak, rode das, lakschoenen. Attribuut: Bruine koffer. Kleuren: Haar #D9C294, Pak #3E5C9E, Das #C23B44, Koffer #7A5238.
+
+Bilstein: De oudste van het stel. Vangt iedereen op die stuitert. Uiterlijk: Grijs haar, korte baard, gele sjaal. Attribuut: Gele schokdemper. Kleuren: Haar #A7A6B1, Trui #6D7080, Sjaal #E8BE4C, Broek #4A4B59.
+
+Eibach: De zachte. Biedt je een sneaker aan. Uiterlijk: Lang roodbruin haar, donkerrood vest met knopen. Attribuut: Rode sneaker. Kleuren: Haar #A85A48, Vest #96404A, Knopen #E9D3A2, Broek #8C7F78.

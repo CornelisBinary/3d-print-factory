@@ -1,0 +1,17 @@
+FIGURENSETS CASE 42 EN VEERWEG
+
+Open een .3mf in ElegooSlicer en kies Plaat slicen. Een bestand met 'plaat' in de naam bevat de hele set.
+Printer Centauri Carbon 2, nozzle 0,4 mm, PLA, laag 0,16 mm, boomsteun aan. De .stl en .step zijn dezelfde vormen zonder instellingen.
+Haal de steun voorzichtig weg bij dunne delen, zoals veer, potlood en haarpunten.
+
+| Bestand | Tijd | Gram |
+| --- | --- | --- |
+| case42-h.3mf | 1h 3m 14s | 13,38 |
+| case42-astra.3mf | 1h 17m 55s | 15,35 |
+| case42-fable.3mf | 49m 38s | 16,69 |
+| case42-raaf.3mf | 26m 15s | 5,42 |
+| case42-fable-mens.3mf | 1h 5m 0s | 13,98 |
+| case42-november.3mf | 13m 30s | 3,71 |
+| case42-plaat.3mf | 4h 51m 6s | 65,91 |
+
+Tijd en gewicht zijn schattingen van ElegooSlicer, inclusief steun. Er is nog niets geprint.

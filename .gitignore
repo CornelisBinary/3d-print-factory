@@ -1,0 +1,5 @@
+# Opnieuw te maken: omgeving, builds en logs. Opgeleverde voorbeelden staan in examples/.
+.venv/
+__pycache__/
+build/
+*.log

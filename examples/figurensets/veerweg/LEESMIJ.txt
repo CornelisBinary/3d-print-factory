@@ -1,0 +1,23 @@
+FIGURENSETS CASE 42 EN VEERWEG
+
+Open een .3mf in ElegooSlicer en kies Plaat slicen. Een bestand met 'plaat' in de naam bevat de hele set.
+Printer Centauri Carbon 2, nozzle 0,4 mm, PLA, laag 0,16 mm, boomsteun aan. De .stl en .step zijn dezelfde vormen zonder instellingen.
+Haal de steun voorzichtig weg bij dunne delen, zoals veer, potlood en haarpunten.
+
+DK staat alleen met schoenen aan. Druk een van de vier paren op zijn benen. De speling (0,15 mm per zijde) is nog niet met een print getest; print dus eerst DK met een paar.
+
+| Bestand | Tijd | Gram |
+| --- | --- | --- |
+| veerweg-h.3mf | 1h 8m 30s | 14,23 |
+| veerweg-dk.3mf | 1h 14m 19s | 15,66 |
+| veerweg-dk-schoenen-plateau.3mf | 10m 7s | 3,16 |
+| veerweg-dk-schoenen-net.3mf | 8m 42s | 2,83 |
+| veerweg-dk-schoenen-sneakers.3mf | 8m 36s | 2,88 |
+| veerweg-dk-schoenen-laarzen.3mf | 9m 14s | 2,98 |
+| veerweg-hr.3mf | 1h 2m 44s | 13,86 |
+| veerweg-bilstein.3mf | 1h 14m 15s | 15,67 |
+| veerweg-eibach.3mf | 1h 16m 16s | 15,31 |
+| veerweg-auto.3mf | 2h 28m 51s | 38,45 |
+| veerweg-plaat.3mf | 9h 1m 43s | 120,29 |
+
+Tijd en gewicht zijn schattingen van ElegooSlicer, inclusief steun. Er is nog niets geprint.
