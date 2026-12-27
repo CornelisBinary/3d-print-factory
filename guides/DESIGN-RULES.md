@@ -2,7 +2,7 @@
 
 Sizes and margins for every design in PLA with a 0.4 mm nozzle. A requirement in `PROJECT.md` comes first. Print settings are in `shared/settings.py`, checks in [CHECKING.md](CHECKING.md).
 
-Status: **printed**, **sliced**, **calculated** or **assumed**. Nothing has been printed yet, so not a single value is proven. Change a value only after a test piece, and note the measurement with it.
+Status: **printed**, **sliced**, **calculated** or **assumed**. The Kamper sturgeon has been printed successfully, but no measurements were recorded, so not a single value here is proven. Change a value only after a test piece, and note the measurement with it.
 
 ## Think it through first
 

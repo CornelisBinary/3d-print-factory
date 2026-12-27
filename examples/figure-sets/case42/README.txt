@@ -14,4 +14,4 @@ Remove the support carefully near thin parts, such as the feather, pencil and ha
 | case42-november.3mf | 13m 30s | 3.71 |
 | case42-plaat.3mf | 4h 51m 6s | 65.91 |
 
-Time and weight are ElegooSlicer estimates, including support. Nothing has been printed yet.
+Time and weight are ElegooSlicer estimates, including support. This set has not been printed yet.

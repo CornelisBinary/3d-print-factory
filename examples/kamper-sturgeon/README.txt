@@ -21,7 +21,8 @@ ASSEMBLY
 4. Hang the bell from the eye on the collar with a metal ring or wire
    (at most 2 mm thick).
 
-STILL TO TEST
-No test print has been made. Check whether the hinges come free
+PRINT STATUS
+This model has been printed successfully. The settings used and the
+results per part were not recorded. Check whether the hinges come free
 (clearance 0.40 mm), whether the lid fits (0.2 mm on the diameter) and
 how the bell sounds. Plastic dampens: expect a tinkle, not a clear bell.

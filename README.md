@@ -3,7 +3,7 @@
 Tools, design rules and examples for designing 3D-printable parts in Python with [CadQuery](https://cadquery.readthedocs.io). A project goes from written requirements to a model, an independent check and a ready-to-slice file for ElegooSlicer. The rules are written so that AI coding agents can follow them too; see [AGENTS.md](AGENTS.md).
 
 > [!IMPORTANT]
-> Nothing here has been printed yet. The examples are sliced, not tested on a printer, so clearances and margins are assumptions. Print a small test piece first.
+> The Kamper sturgeon has been printed successfully, but no settings or measurements of its clearances and hinges were recorded. The other examples are only sliced. Clearances and margins are therefore still assumptions; print a small test piece first.
 
 ## Examples
 

@@ -1,6 +1,6 @@
 """Named print settings shared by the projects: values only, no CadQuery, slicer or file access.
 
-Status of a value: printed, sliced, calculated or assumed. Nothing has been printed yet.
+Status of a value: printed, sliced, calculated or assumed. No value here has been confirmed by a measured print.
 The template is templates/CC2-PLA-template.3mf; a profile only holds what overrides it.
 """
 

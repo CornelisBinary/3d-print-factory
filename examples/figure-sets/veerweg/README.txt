@@ -20,4 +20,4 @@ DK only stands with shoes on. Press one of the four pairs onto his legs. The cle
 | veerweg-auto.3mf | 2h 28m 51s | 38.45 |
 | veerweg-plaat.3mf | 9h 1m 43s | 120.29 |
 
-Time and weight are ElegooSlicer estimates, including support. Nothing has been printed yet.
+Time and weight are ElegooSlicer estimates, including support. This set has not been printed yet.
