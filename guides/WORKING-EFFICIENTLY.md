@@ -25,11 +25,15 @@ What you measure and in which order is in [CHECKING.md](CHECKING.md).
 
 ## Agents and tokens
 
-- Use at most three agents at the same time. Every file has one owner, and the builder does not write its own check.
+- One active agent per project, with at most three projects at the same time. The builder does not write its own check: it hands over to an independent checker, who then becomes the active agent. Every file has one owner. By default, one heavy compute job runs at a time across all projects.
 - Give follow-up work to the agent that already knows the subject.
 - Is a package missing? Do not build around it. Install an optional part of trimesh yourself with `uv` and put the version in `requirements.txt`. Ask permission first for other packages.
 - Read only what is needed and let scripts show a short summary.
-- Report once, briefly, with problems first.
+- Be economical in everything: reasoning, context, agent calls, file reads, searches, diagnostics, checks, builds, renders, slices, reports and retries. Choose the smallest approach that meets the requirement, without speculative tests or variants.
+- Reuse existing evidence. Limit time and output beforehand, and stop when the cost is unexpectedly high. Never rerun an unchanged job or wake an idle agent for status.
+- Required checks stay. If one is too costly now, defer it and report that it is still open.
+- Stand-up: for every 15 minutes of active work, the coordinator gives one combined update at the next work checkpoint: `result | blocker | next step`. Each agent supplies one line from evidence it already has. No polling, timers, idle turns, extra checks or duplicate status.
+- Report a blocker immediately. Report a finished assignment once, briefly, with problems first.
 - Is the delivery of a message to the coordinating agent not confirmed? Send the same message again, with "repeat" above it, until sending is confirmed. Wait a little longer between attempts (1, 2, 5 minutes) and meanwhile continue with work that does not wait for an answer. A duplicate message is no problem, going silent is.
 
 ## Measured
